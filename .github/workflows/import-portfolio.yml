@@ -1,0 +1,170 @@
+name: Import SHIJIU portfolio
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-portfolio.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'shijiu1998/portfolio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - name: Copy verified public files into this new repository once
+        run: |
+          set -euo pipefail
+          if [ -e index.html ] || [ -e images ] || [ -e fonts ]; then
+            echo 'Portfolio already present. Leaving existing files unchanged.'
+            exit 0
+          fi
+          mkdir -p images fonts
+          cat > "$RUNNER_TEMP/portfolio.sha256" <<'MANIFEST'
+          c4ab2d8dee4451e2e1df79acc1054ac7d5e1d877d576debae979e78f456fc984  app.js
+          76a8ec8a72bdd79af70e1ad09201ee5c968f5eac2c1aa2039e6e4297c974e836  fonts/CormorantGaramond_400Regular.woff
+          3a59145210d8d42ee30f8c66d77cb36f6d527d09f5993d35520cc19a15d8cf80  fonts/CormorantGaramond_400Regular_Italic.woff
+          88d567a3b9599cf4dd1b9c9e9de264578d0ddbeb01d1b047f1687633c6231ddd  fonts/DMSans_400Regular.woff
+          5704e0033a9def3760a39d4c9b16f48add6a90463343336d32e7a6f3b0c94609  fonts/DMSans_700Bold.woff
+          60700d351cac4650c51f3f9db318d2a420f8b45052dba2715eb5fec41f0f6956  fonts/cormorant-garamond-LICENSE.txt
+          9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1  fonts/dm-sans-LICENSE.txt
+          6c017c493bc4659bae54c30ec87d9c79dbe7357f3b9e0bd9a4f6d86cf8cc7774  images/c-charms.webp
+          5bc1bff3529c6506e4d897c5b1c5226fe695793c1343e51e66adba48d666976d  images/c-coast.webp
+          bcf68f5f2e50e7a7edb6baa5ad6816fb898945563dd5ab049882bafa4e4ca41c  images/c-device.webp
+          2fd69014c85fff7f14be6ecf290a6ecb45566220fc82067b357a5457de0a91b9  images/c-pitch.webp
+          521e06c3d22d3edbc846c5c00befce222d3ad1efafede475cda0f971a6b90d36  images/c-shadow.webp
+          1c2633f2689d42c808ba3153c7ae341d32510570e20d28d5578bc64adeaa9bd9  images/c-tote.webp
+          3c608236afa1dd50c84df869a94fe144ef47220ebe5b2dbc9226629167b66cc4  images/canvas.webp
+          4323d86ac90e9f7693684caa49cacfa606219409dab9c4fe0b844f3f3ce59047  images/cart.webp
+          d26d47011322d3981457906c1ac96373c87466a6f8bdb73af546e15850f58c72  images/charms.webp
+          cfdae729a748b62fa328e3fc8adcaf5a21496ec33613cce663d2fd62e8c28660  images/clubhouse.webp
+          21455b305e7ea8141cf0809cf2088e76802627f97be5223ed8a63abb606fa0c1  images/coast.webp
+          16340096630b3c823c238360f0f904b3f76a96cc695ce8c30672b60773ec09d2  images/crop.webp
+          5a4b302c73966ec42e99965ac1f8a031b688ce282686b07f8c4377bb6db56013  images/device.webp
+          811116ec82777124cb7172621e1a371d40b7326e118ad3f56c331bfb5de1ecc9  images/duo.webp
+          7b827d86b91ae80ae9dcbd68c514349a7fef15bd82bd965a91ee1f33cafd28a4  images/fairway.webp
+          8fb581d0643b4a340d2255ea593ab48963b00fda69dbab66b48e1059e5768471  images/flatlay.webp
+          461e7bc5d311b84dcffc9a79987a4ecf649db8ba5ba84c8ccf94d7ab918d83bc  images/green.webp
+          f5a67d39c4c7e7bc38932cd2c130632ec64977ab496866540d20127cfff32ce3  images/hotel.webp
+          ee8a594ffdf1529638f563d2abacbf4a156dc8d51e4835ab701ac58cf5922b19  images/illustration.webp
+          4a019fc56a9f85001304274e7c23b3f4be9f178b376f50c874e139e43c7d8718  images/jade.webp
+          ac6e9d2f2f9a2da8ef4cf0c5cf6b43e70c00b28bcc4f0be3e4926c834a1ae6e2  images/lounge.webp
+          b3096518d9d32861794b3a10badf3e68a307082c380c717b1c017f31c567f133  images/machine.webp
+          db1b5ea60f9b508a550a5b8367197e10be92bc4ccda51616f04b569b0a6a476a  images/pitch.webp
+          453f7573217c024139e5a6e6dcff9d960468a42113ee6c73192e853c4f6a4fe5  images/purple.webp
+          94ee23819ce753eff89c7a10315dd1afa8c191ddd35a04695f309493ad8a4888  images/run.webp
+          643a469d4deb0f5fbd57df64981c55447815eb0fdb7bbab59785eb4be5e85318  images/shadow.webp
+          a581b288f4e9addfc2c20d390728e4ea84dc19dbfd81b40f533995228d3b5e56  images/shirt.webp
+          0e6d70ffee4e0a634e9181e20131c07a12043f5ffc5ab24e2b8b28870ea35582  images/stitches.webp
+          fc7d6169d1d6d05f2f79b079542c5374c73ba4d3576d782a61d33579674e76d1  images/stone.webp
+          37b1307902fc2e6a708c22bbf107ccc0e09ccf0c8d20f6bde63779ae6c58e00d  images/t-clubhouse.webp
+          a1b48747b4697a27d5d0ce94325151fb49dd49090249e848b019f5436af1a09f  images/t-fairway.webp
+          8bfe96ad4a483a8ddb6520dad2bda56b84881359ff20db1ff087b021218dc9de  images/t-pitch.webp
+          4385dc42bbb024bd2529b79aa1332945bf1d5767798d51d8e09a648361823d51  images/t-window.webp
+          037cc42ee572cea4acd47fccbd1349b3aef67a3b5a201b66b443d3db5ed0d79e  images/tote.webp
+          4b219d0a4965b7512ddf954a579e696cf8e290d60c98f55a58964dde1e2861d5  images/umbrella.webp
+          e14953c41b3237c2d847b416e030a3372c95587fbdefc6797aa3652a2b5a51ef  images/window.webp
+          ca255191431923ad91737d68287e554d3ee0562df5dffc8e503520d9c76fff98  images/yellow.webp
+          b5b476819a45d9752f181628c5432695e24f7b4f0c8f672c8747b752b5e4c630  mark.svg
+          95735f4cd2994085d582896791f513f3af4e7a98f536d3a22ae8096781f270ab  style.css
+          c57b669e366741907e7d96cb0dc9d134ec655ec3479dab27015b0a37373ad5b1  works.js
+          MANIFEST
+          while read -r digest name; do
+            printf 'Getting %s\n' "$name"
+            curl --fail --silent --show-error --location --proto '=https' --max-time 30 --retry 2 "https://shijiu-portfolio.shijiu980615.chatgpt.site/$name" --output "$name"
+            printf '%s  %s\n' "$digest" "$name" | sha256sum -c -
+          done < "$RUNNER_TEMP/portfolio.sha256"
+          cat > index.html <<'HTML'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>SHIJIU — 视觉设计作品集</title>
+          <meta name="description" content="SHIJIU 的视觉设计作品集，收录品牌视觉、产品视觉、角色设计与插画。Selected brand, product and illustration work by SHIJIU.">
+          <meta name="theme-color" content="#ffffff">
+          <meta property="og:type" content="website">
+          <meta property="og:title" content="SHIJIU — Selected Work">
+          <meta property="og:description" content="品牌视觉、产品视觉与插画作品选集">
+          <meta property="og:image" content="images/fairway.webp">
+          <link rel="icon" href="mark.svg" type="image/svg+xml">
+          <link rel="preload" as="image" href="images/fairway.webp" fetchpriority="high">
+          <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/CormorantGaramond_400Regular_Italic.woff">
+          <link rel="stylesheet" href="style.css">
+          <script src="works.js" defer></script>
+          <script src="app.js" defer></script>
+          </head>
+          <body>
+          <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+            <symbol viewBox="0 0 32 32" id="flower"><path fill="currentColor" d="M13 0h6v8.76l6.19-6.19 4.24 4.24L23.24 13H32v6h-8.76l6.19 6.19-4.24 4.24L19 23.24V32h-6v-8.76l-6.19 6.19-4.24-4.24L8.76 19H0v-6h8.76L2.57 6.81l4.24-4.24L13 8.76Z"/></symbol>
+            <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.59.11.8-.26.8-.57V20.6c-3.26.71-3.95-1.4-3.95-1.4-.54-1.34-1.3-1.7-1.3-1.7-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.21 1.8 1.21 1.05 1.79 2.75 1.27 3.42.98.11-.76.41-1.27.74-1.57-2.6-.29-5.34-1.3-5.34-5.79 0-1.28.46-2.32 1.21-3.14-.12-.3-.53-1.49.12-3.1 0 0 .98-.31 3.22 1.2a11.26 11.26 0 0 1 5.88 0c2.24-1.51 3.22-1.2 3.22-1.2.65 1.61.24 2.8.12 3.1.76.82 1.21 1.86 1.21 3.14 0 4.5-2.74 5.49-5.35 5.78.42.36.8 1.08.8 2.18v3.26c0 .31.21.68.81.57A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+            <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+            <symbol id="globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.2" ry="9.6"/><path d="M2.4 12h19.2"/></g></symbol>
+            <symbol id="tiles" viewBox="0 0 20 20"><path fill="currentColor" d="M1 1h7.6v7.6H1zm10.4 0H19v7.6h-7.6zM1 11.4h7.6V19H1zm10.4 0H19V19h-7.6z"/></symbol>
+            <symbol id="list" viewBox="0 0 20 20"><path d="M1 3.5h18M1 10h18M1 16.5h18" stroke="currentColor" stroke-width="2.2"/></symbol>
+          </svg>
+          <a href="#works" class="skip" data-t="skip">跳到作品</a>
+          <header id="top" class="bar pagepad">
+            <a class="logo" href="#top"><svg aria-hidden="true"><use href="#flower"/></svg>SHIJIU</a>
+            <nav aria-label="Main">
+              <a href="#works" data-t="works">作品</a>
+              <a href="#about" data-t="about">关于</a>
+              <a class="github" href="https://github.com/shijiu1998" aria-label="SHIJIU on GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg><span>GitHub</span></a>
+              <button class="language" type="button"><svg aria-hidden="true"><use href="#globe"/></svg><span>EN</span></button>
+            </nav>
+          </header>
+          <main>
+            <section class="hero" tabindex="0" aria-roledescription="carousel">
+              <div class="backdrop"><img src="images/fairway.webp" alt="Soneven" fetchpriority="high" data-pic="fairway"></div>
+              <div class="feature pagepad">
+                <div class="blurb" aria-live="polite" aria-atomic="true">
+                  <p class="eyebrow"><span class="brand">Soneven</span><i></i><span class="type">品牌视觉</span></p>
+                  <h1><a class="feature-title" href="#work/palm-beach">Palm <em>Beach</em></a></h1>
+                  <a class="view" href="#work/palm-beach"><span class="in-circle"><svg aria-hidden="true"><use href="#plus"/></svg></span><span data-t="open">查看项目</span></a>
+                </div>
+                <div class="film" role="group"></div>
+              </div>
+            </section>
+            <section id="works" class="pagepad">
+              <div class="toolbar">
+                <h2 data-t="selected">精选作品</h2>
+                <div class="options">
+                  <div class="filters" role="group"></div>
+                  <div class="modes" role="group">
+                    <button type="button" data-mode="grid" aria-pressed="true"><svg aria-hidden="true"><use href="#tiles"/></svg></button>
+                    <button type="button" data-mode="list" aria-pressed="false"><svg aria-hidden="true"><use href="#list"/></svg></button>
+                  </div>
+                </div>
+              </div>
+              <div class="projects" data-view="grid" aria-live="polite"></div>
+              <noscript><p>请启用 JavaScript 查看交互作品集。Enable JavaScript to browse the collection.</p></noscript>
+            </section>
+            <section id="about" class="pagepad">
+              <div class="about-mark"><svg aria-hidden="true"><use href="#flower"/></svg></div>
+              <div class="bio">
+                <h2 data-t="hello">你好，我是 SHIJIU。</h2>
+                <p data-t="bio"></p>
+                <p data-t="method" class="small"></p>
+                <a class="github" href="https://github.com/shijiu1998" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#git"/></svg>GitHub &nbsp; / &nbsp; shijiu1998</a>
+              </div>
+            </section>
+          </main>
+          <footer class="pagepad"><a class="logo" href="https://github.com/shijiu1998" target="_blank" rel="noopener noreferrer">SHIJIU</a><a data-t="top" href="#top">回到顶部</a></footer>
+          <dialog id="case" aria-labelledby="case-title">
+            <div class="casebar pagepad"><b>SHIJIU</b><button class="close" type="button"><span data-t="closeCase">返回作品</span><svg aria-hidden="true"><use href="#plus"/></svg></button></div>
+            <article></article>
+          </dialog>
+          <dialog id="zoom" aria-label="Gallery">
+            <button class="x" type="button"><svg aria-hidden="true"><use href="#plus"/></svg></button>
+            <div class="stage"><img alt=""></div>
+            <div class="photonav"><button type="button" class="prev" data-t="prev">上一张</button><span aria-live="polite"></span><button type="button" class="next" data-t="next">下一张</button></div>
+          </dialog>
+          </body>
+          </html>
+          HTML
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html .nojekyll fonts images style.css mark.svg app.js works.js
+          git commit -m 'Publish SHIJIU portfolio with six bilingual projects and local assets'
+          git push origin HEAD:main
